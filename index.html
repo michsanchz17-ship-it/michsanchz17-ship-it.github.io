@@ -1,24 +1,80 @@
 
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
-    <title>Mi página web</title>
-
-    <link rel="stylesheet" href="estilos.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioTools</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <h1>¡Hola, mundo!</h1>
+<header>
+    <h1>🧬 BioTools</h1>
+    <p>Herramientas de cálculo para Biotecnología</p>
+</header>
 
-    <p>Mi primera página web.</p>
+<main>
 
-    <button onclick="saludar()">Tócame</button>
+    <section id="menu">
+        <h2>Selecciona una herramienta</h2>
 
-    <script src="script.js"></script>
+        <div class="botones">
+            <button onclick="abrir('ph')">🧪 Calculadora de pH</button>
+            <button onclick="abrir('molaridad')">⚗️ Calculadora de molaridad</button>
+            <button onclick="abrir('diluciones')">💧 Calculadora de diluciones</button>
+            <button onclick="abrir('porcentajes')">📊 Calculadora de porcentajes de concentración</button>
+            <button onclick="abrir('unidades')">📏 Conversor de unidades</button>
+            <button onclick="abrir('temperatura')">🌡️ Conversor de temperatura</button>
+            <button onclick="abrir('densidad')">⚖️ Calculadora de densidad</button>
+            <button onclick="abrir('masa')">🔬 Calculadora de masa molecular</button>
+        </div>
+    </section>
+
+    <section class="pantalla" id="ph">
+        <h2>Calculadora de pH</h2>
+        <button onclick="regresar()">Volver al menú</button>
+    </section>
+
+    <section class="pantalla" id="molaridad">
+        <h2>Calculadora de molaridad</h2>
+        <button onclick="regresar()">Volver al menú</button>
+    </section>
+
+    <section class="pantalla" id="diluciones">
+        <h2>Calculadora de diluciones</h2>
+        <button onclick="regresar()">Volver al menú</button>
+    </section>
+
+    <section class="pantalla" id="porcentajes">
+        <h2>Calculadora de porcentajes de concentración</h2>
+        <button onclick="regresar()">Volver al menú</button>
+    </section>
+
+    <section class="pantalla" id="unidades">
+        <h2>Conversor de unidades</h2>
+        <button onclick="regresar()">Volver al menú</button>
+    </section>
+
+    <section class="pantalla" id="temperatura">
+        <h2>Conversor de temperatura</h2>
+        <button onclick="regresar()">Volver al menú</button>
+    </section>
+
+    <section class="pantalla" id="densidad">
+        <h2>Calculadora de densidad</h2>
+        <button onclick="regresar()">Volver al menú</button>
+    </section>
+
+    <section class="pantalla" id="masa">
+        <h2>Calculadora de masa molecular</h2>
+        <button onclick="regresar()">Volver al menú</button>
+    </section>
+
+</main>
+
+<script src="script.js"></script>
 
 </body>
-
 </html>
