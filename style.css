@@ -95,3 +95,39 @@ footer {
     padding: 25px;
     color: #718078;
 }
+.explorar {
+    text-align: center;
+    margin-top: 20px;
+    color: #52665a;
+}
+
+.explorar a {
+    color: #246b50;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.explorar a:hover {
+    text-decoration: underline;
+}
+
+#catalogo {
+    margin-top: 25px;
+}
+
+.tarjeta {
+    background-color: white;
+    padding: 18px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    border-left: 5px solid #246b50;
+}
+
+.tarjeta h3 {
+    color: #246b50;
+    margin-bottom: 8px;
+}
+
+.tarjeta button {
+    margin-top: 10px;
+}

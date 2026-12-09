@@ -271,3 +271,55 @@ document.getElementById("busqueda").addEventListener("keydown", function(event) 
     }
 
 });
+
+function mostrarCatalogo() {
+
+    let catalogo = document.getElementById("catalogo");
+
+    // Crear el título del catálogo
+
+    let contenido = `
+        <h2>Catálogo de microorganismos</h2>
+        <p>Estos son todos los microorganismos disponibles en MicroWiki.</p>
+    `;
+
+    // Recorrer todos los microorganismos registrados
+
+    microorganismos.forEach(function(microorganismo, indice) {
+
+        contenido += `
+            <div class="tarjeta">
+
+                <h3>${microorganismo.nombre}</h3>
+
+                <p><strong>Tipo:</strong> ${microorganismo.tipo}</p>
+
+                <button onclick="consultarCatalogo(${indice})">
+                    Ver información
+                </button>
+
+            </div>
+        `;
+
+    });
+
+    catalogo.innerHTML = contenido;
+
+}
+
+
+// Mostrar información al seleccionar uno del catálogo
+
+function consultarCatalogo(indice) {
+
+    let microorganismo = microorganismos[indice];
+
+    document.getElementById("busqueda").value = microorganismo.nombre;
+
+    buscarMicroorganismo();
+
+    document.getElementById("resultado").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
