@@ -1,76 +1,97 @@
 
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    margin: 0;
     font-family: Arial, sans-serif;
-    background: #eaf5ed;
-    color: #24543d;
+    background-color: #f1f7f3;
+    color: #263b30;
 }
 
 header {
-    background: #205c43;
+    background-color: #246b50;
     color: white;
     text-align: center;
-    padding: 30px;
+    padding: 35px;
 }
 
 header h1 {
-    font-size: 38px;
-    margin: 5px;
+    font-size: 35px;
+    margin-bottom: 10px;
 }
 
 main {
-    max-width: 950px;
-    margin: 35px auto;
-    padding: 15px;
+    width: 85%;
+    max-width: 800px;
+    margin: 50px auto;
 }
 
-h2 {
+.buscador {
     text-align: center;
-    color: #205c43;
+    margin-bottom: 35px;
 }
 
-.botones {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+.buscador h2 {
+    margin-bottom: 12px;
+}
+
+.buscador p {
+    margin-bottom: 20px;
+}
+
+.barra-busqueda {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    padding: 14px;
+    border: 1px solid #b5cbbd;
+    border-radius: 8px;
+    font-size: 16px;
 }
 
 button {
-    padding: 28px 15px;
-    background: white;
-    color: #205c43;
-    border: 2px solid #b8d8c1;
-    border-radius: 15px;
-    font-size: 18px;
-    font-weight: bold;
+    background-color: #246b50;
+    color: white;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 8px;
     cursor: pointer;
 }
 
 button:hover {
-    background: #cce8d4;
+    background-color: #174c37;
 }
 
-.pantalla {
-    display: none;
-    background: white;
-    padding: 30px;
-    border-radius: 15px;
+#resultado {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #00000012;
+}
+
+#resultado h2 {
+    color: #246b50;
+    margin-bottom: 15px;
+}
+
+#resultado p {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.mensaje {
     text-align: center;
-    min-height: 250px;
+    color: #718078;
 }
 
-.pantalla button {
-    background: #205c43;
-    color: white;
-    margin-top: 30px;
-}
-
-@media (max-width: 600px) {
-    .botones {
-        grid-template-columns: 1fr;
-    }
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #718078;
 }

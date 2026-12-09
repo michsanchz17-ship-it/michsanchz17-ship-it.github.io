@@ -4,64 +4,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BioTools</title>
+    <title>MicroWiki | Enciclopedia</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header>
-    <h1>🧬 BioTools</h1>
-    <p>Herramientas de cálculo para Biotecnología</p>
-</header>
+    <header>
+        <h1>🧬 MicroWiki</h1>
+        <p>Enciclopedia digital de microorganismos</p>
+    </header>
 
-<main>
+    <main>
 
-    <section id="menu">
-        <h2>Selecciona una herramienta</h2>
+        <section class="buscador">
+            <h2>Explora el mundo microscópico</h2>
+            <p>Escribe el nombre de un microorganismo para conocerlo.</p>
 
-        <div class="botones">
+            <div class="barra-busqueda">
+                <input
+                    type="text"
+                    id="busqueda"
+                    placeholder="Ej. Escherichia coli..."
+                >
 
-            <button onclick="location.href='ph.html'">
-                🧪 Calculadora de pH
-            </button>
+                <button onclick="buscarMicroorganismo()">
+                    Buscar
+                </button>
+            </div>
+        </section>
 
-            <button onclick="location.href='molaridad.html'">
-                ⚗️ Calculadora de molaridad
-            </button>
+        <section id="resultado">
+            <p class="mensaje">
+                Aquí aparecerá la información del microorganismo.
+            </p>
+        </section>
 
-            <button onclick="location.href='diluciones.html'">
-                💧 Calculadora de diluciones
-            </button>
+    </main>
 
-            <button onclick="location.href='porcentajes.html'">
-                📊 Calculadora de porcentajes de concentración
-            </button>
+    <footer>
+        <p>MicroWiki © 2026 | Proyecto de Biotecnología</p>
+    </footer>
 
-            <button onclick="location.href='unidades.html'">
-                📏 Conversor de unidades
-            </button>
-
-            <button onclick="location.href='temperatura.html'">
-                🌡️ Conversor de temperatura
-            </button>
-
-            <button onclick="location.href='densidad.html'">
-                ⚖️ Calculadora de densidad
-            </button>
-
-            <button onclick="location.href='masa.html'">
-                🔬 Calculadora de masa molecular
-            </button>
-
-        </div>
-    </section>
-
-</main>
-
-<footer>
-    <p>BioTools | Proyecto de Biotecnología 🧬</p>
-</footer>
+    <script src="script.js"></script>
 
 </body>
 </html>
