@@ -9,7 +9,8 @@ const microorganismos = [
         descripcion: "Bacteria Gram positiva formadora de esporas, comúnmente encontrada en el suelo y el tracto gastrointestinal de rumiantes.",
         caracteristicas: "Es unicelular, procariota, forma de bacilo y capaz de formar endosporas resistentes.",
         habitat: "Suelo, plantas y tracto intestinal de animales.",
-        importancia: "Se usa como probiótico, en producción de enzimas y como organismo modelo en genética."
+        importancia: "Se usa como probiótico, en producción de enzimas y como organismo modelo en genética.",
+        imagen: "img/Bacillus.jpg"
     },
 
     {
@@ -18,7 +19,8 @@ const microorganismos = [
         descripcion: "Bacteria láctica utilizada junto con Streptococcus thermophilus en la producción de yogur.",
         caracteristicas: "Es un bacilo Gram positivo, anaerobio facultativo y acidófilo.",
         habitat: "Leche y productos lácteos fermentados.",
-        importancia: "Es esencial en la fermentación del yogur y tiene propiedades probióticas."
+        importancia: "Es esencial en la fermentación del yogur y tiene propiedades probióticas.",
+        imagen:"img/Lactobacillus.jpg"
     },
 
     {
@@ -27,7 +29,8 @@ const microorganismos = [
         descripcion: "Bacteria láctica termófila empleada como cultivo iniciador en la industria láctea.",
         caracteristicas: "Es un coco Gram positivo, anaerobio facultativo y termófilo moderado.",
         habitat: "Leche y derivados lácteos.",
-        importancia: "Se usa en la producción de yogur y quesos, contribuyendo a la textura y aroma."
+        importancia: "Se usa en la producción de yogur y quesos, contribuyendo a la textura y aroma.",
+        imagen:"img/Streptococcus.jpg"
     },
 
     {
@@ -36,7 +39,8 @@ const microorganismos = [
         descripcion: "Bacteria Gram positiva que puede causar infecciones en humanos y animales.",
         caracteristicas: "Es un coco Gram positivo dispuesto en racimos, anaerobio facultativo y productor de toxinas.",
         habitat: "Piel y mucosas de humanos y animales.",
-        importancia: "Es un patógeno importante y modelo en estudios de resistencia a antibióticos."
+        importancia: "Es un patógeno importante y modelo en estudios de resistencia a antibióticos.",
+        imagen: "img/Staphylococcusaureus.jpg"
     },
 
     {
@@ -45,7 +49,8 @@ const microorganismos = [
         descripcion: "Actinobacteria del suelo conocida por producir múltiples antibióticos.",
         caracteristicas: "Es Gram positiva, filamentosa y forma micelio con esporas aéreas.",
         habitat: "Suelo, especialmente en la rizosfera.",
-        importancia: "Produce antibióticos como actinorrodina y es modelo en genética de actinobacterias."
+        importancia: "Produce antibióticos como actinorrodina y es modelo en genética de actinobacterias.",
+        imagen: "img/Streptomycescoelicolor.jpg"
     },
 
     {
@@ -54,7 +59,8 @@ const microorganismos = [
         descripcion: "Bacteria causante de la tuberculosis, una enfermedad respiratoria grave.",
         caracteristicas: "Es un bacilo Gram positivo con pared celular rica en lípidos (ácido micólico), aerobio estricto.",
         habitat: "Pulmones humanos y otros órganos.",
-        importancia: "Es un patógeno humano de gran relevancia en salud pública y estudio de resistencia."
+        importancia: "Es un patógeno humano de gran relevancia en salud pública y estudio de resistencia.",
+        imagen: "img/Mycobacteriumtuberculosis.jpg"
     },
 
     {
@@ -63,7 +69,8 @@ const microorganismos = [
         descripcion: "Bacteria oportunista que causa infecciones en pacientes inmunocomprometidos.",
         caracteristicas: "Es un bacilo Gram negativo, aerobio estricto y móvil por flagelo.",
         habitat: "Suelo, agua y ambientes hospitalarios.",
-        importancia: "Es un patógeno nosocomial y modelo en estudios de biopelículas y resistencia."
+        importancia: "Es un patógeno nosocomial y modelo en estudios de biopelículas y resistencia.",
+        imagen: "img/Pseudomonasaeruginosa.jpg"
     },
 
     {
@@ -72,7 +79,8 @@ const microorganismos = [
         descripcion: "Bacteria causante del cólera, una enfermedad diarreica aguda.",
         caracteristicas: "Es un bacilo Gram negativo curvado, anaerobio facultativo y móvil por flagelo polar.",
         habitat: "Ambientes acuáticos y tracto intestinal humano.",
-        importancia: "Es un patógeno importante y modelo en estudios de toxinas y epidemiología."
+        importancia: "Es un patógeno importante y modelo en estudios de toxinas y epidemiología.",
+        imagen: "img/Vibriocholerae.jpg"
     },
 
     {
@@ -81,7 +89,8 @@ const microorganismos = [
         descripcion: "Bacteria que coloniza el estómago humano y se asocia con úlceras y cáncer gástrico.",
         caracteristicas: "Es un bacilo Gram negativo curvado, microaerófilo y productor de ureasa.",
         habitat: "Mucosa gástrica humana.",
-        importancia: "Es un patógeno de gran relevancia clínica y modelo en estudios de carcinogénesis."
+        importancia: "Es un patógeno de gran relevancia clínica y modelo en estudios de carcinogénesis.",
+        imagen: "img/Helicobacterpylori.jpg"
     },
 
     {
@@ -90,7 +99,8 @@ const microorganismos = [
         descripcion: "Bacteria anaerobia productora de la toxina botulínica, causante del botulismo.",
         caracteristicas: "Es un bacilo Gram positivo, anaerobio estricto y formador de esporas.",
         habitat: "Suelo y sedimentos acuáticos.",
-        importancia: "Produce la toxina botulínica, usada en medicina estética y tratamiento de trastornos neuromusculares."
+        importancia: "Produce la toxina botulínica, usada en medicina estética y tratamiento de trastornos neuromusculares.",
+        imagen: "img/Clostridiumbotulinum.jpg"
     },
 
     {
@@ -235,19 +245,23 @@ function buscarMicroorganismo() {
 
     if (encontrado) {
 
-        resultado.innerHTML = `
-            <h2>${encontrado.nombre}</h2>
+      resultado.innerHTML = `
+    <h2>${encontrado.nombre}</h2>
 
-            <p><strong>Tipo:</strong> ${encontrado.tipo}</p>
+    <p><strong>Tipo:</strong> ${encontrado.tipo}</p>
 
-            <p><strong>Descripción:</strong> ${encontrado.descripcion}</p>
+    <p><strong>Descripción:</strong> ${encontrado.descripcion}</p>
 
-            <p><strong>Características:</strong> ${encontrado.caracteristicas}</p>
+    <p><strong>Características:</strong> ${encontrado.caracteristicas}</p>
 
-            <p><strong>Hábitat:</strong> ${encontrado.habitat}</p>
+    <p><strong>Hábitat:</strong> ${encontrado.habitat}</p>
 
-            <p><strong>Importancia biotecnológica:</strong> ${encontrado.importancia}</p>
-        `;
+    <p><strong>Importancia biotecnológica:</strong> ${encontrado.importancia}</p>
+
+    <img src="${encontrado.imagen}" 
+         alt="${encontrado.nombre}" 
+         class="imagen-organismo">
+`;
 
     } else {
 
