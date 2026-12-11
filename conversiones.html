@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversiones BioLab</title>
+    <link rel="stylesheet" href="conversiones.css">
+</head>
+<body>
+
+<header>
+    <h1>🔄 Conversiones BioLab</h1>
+    <p>Herramientas para realizar conversiones de unidades comunes</p>
+    <a href="index.html" class="volver">← Volver al menú</a>
+</header>
+
+<main>
+    <h2>Selecciona una conversión</h2>
+    <p>Elige la conversión que necesitas realizar.</p>
+
+    <section class="contenedor-calculadoras">
+
+        <button onclick="mostrarConversion('longitud')">
+            <span>📏</span>
+            <h3>Longitud</h3>
+            <p>Convierte metros, centímetros, pulgadas y más.</p>
+        </button>
+
+        <button onclick="mostrarConversion('masa')">
+            <span>⚖️</span>
+            <h3>Masa</h3>
+            <p>Convierte gramos, kilogramos, libras y onzas.</p>
+        </button>
+
+        <button onclick="mostrarConversion('volumen')">
+            <span>🧪</span>
+            <h3>Volumen</h3>
+            <p>Convierte litros, mililitros, galones y más.</p>
+        </button>
+
+        <button onclick="mostrarConversion('temperatura')">
+            <span>🌡️</span>
+            <h3>Temperatura</h3>
+            <p>Convierte Celsius, Fahrenheit y Kelvin.</p>
+        </button>
+
+        <button onclick="mostrarConversion('tiempo')">
+            <span>⏱️</span>
+            <h3>Tiempo</h3>
+            <p>Convierte segundos, minutos, horas y días.</p>
+        </button>
+
+        <button onclick="mostrarConversion('presion')">
+            <span>💨</span>
+            <h3>Presión</h3>
+            <p>Convierte atmósferas, pascales y mmHg.</p>
+        </button>
+
+        <button onclick="mostrarConversion('energia')">
+            <span>⚡</span>
+            <h3>Energía</h3>
+            <p>Convierte julios, calorías y kilocalorías.</p>
+        </button>
+
+        <button onclick="mostrarConversion('datos')">
+            <span>💾</span>
+            <h3>Datos</h3>
+            <p>Convierte bytes, kilobytes, megabytes y gigabytes.</p>
+        </button>
+
+    </section>
+
+    <section id="area-calculadora">
+        <h2 id="titulo-calculadora">Tu conversión aparecerá aquí</h2>
+        <div id="formulario-calculadora"></div>
+        <div id="resultado"></div>
+    </section>
+
+</main>
+
+<script src="conversiones.js"></script>
+
+</body>
+</html>

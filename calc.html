@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioLab | Calculadoras</title>
+    <link rel="stylesheet" href="calc.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🧬 Calculadoras BioLab</h1>
+        <p>Herramientas para realizar cálculos biotecnológicos</p>
+        <a href="index.html" class="volver">← Volver al menú</a>
+    </header>
+
+    <main>
+        <h2>Selecciona una calculadora</h2>
+        <p>Elige la operación que necesitas realizar.</p>
+
+        <section class="contenedor-calculadoras">
+
+            <button onclick="mostrarCalculadora('ph')">
+                <span>🧪</span>
+                <h3>Calculadora de pH</h3>
+                <p>Calcula el pH a partir de la concentración de H⁺.</p>
+            </button>
+
+            <button onclick="mostrarCalculadora('molaridad')">
+                <span>⚗️</span>
+                <h3>Molaridad</h3>
+                <p>Calcula la concentración molar de una solución.</p>
+            </button>
+
+            <button onclick="mostrarCalculadora('diluciones')">
+                <span>💧</span>
+                <h3>Diluciones</h3>
+                <p>Calcula las concentraciones y volúmenes de una dilución.</p>
+            </button>
+
+            <button onclick="mostrarCalculadora('porcentaje')">
+                <span>📊</span>
+                <h3>Porcentaje de concentración</h3>
+                <p>Calcula la concentración porcentual de una solución.</p>
+            </button>
+
+            <button onclick="mostrarCalculadora('masa')">
+                <span>⚛️</span>
+                <h3>Masa molar</h3>
+                <p>Consulta la masa molar de sustancias comunes.</p>
+            </button>
+
+            <button onclick="mostrarCalculadora('densidad')">
+                <span>🧫</span>
+                <h3>Densidad</h3>
+                <p>Calcula densidad, masa o volumen.</p>
+            </button>
+
+            <button onclick="mostrarCalculadora('temperatura')">
+                <span>🌡️</span>
+                <h3>Temperatura</h3>
+                <p>Convierte Celsius, Fahrenheit y Kelvin.</p>
+            </button>
+
+            <button onclick="mostrarCalculadora('soluciones')">
+                <span>🔬</span>
+                <h3>Preparación de soluciones</h3>
+                <p>Calcula la cantidad de soluto necesaria.</p>
+            </button>
+
+        </section>
+
+        <section id="area-calculadora">
+            <h2 id="titulo-calculadora">Tu calculadora aparecerá aquí</h2>
+            <div id="formulario-calculadora"></div>
+            <div id="resultado"></div>
+        </section>
+
+    </main>
+
+    <script src="calc.js"></script>
+
+</body>
+</html>

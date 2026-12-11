@@ -1,0 +1,109 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f6f3;
+    color: #203b32;
+}
+
+/* ENCABEZADO */
+
+header {
+    background-color: #153c32;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #c5ddd2;
+}
+
+/* BIENVENIDA */
+
+.bienvenida {
+    text-align: center;
+    padding: 55px 20px 35px;
+}
+
+.bienvenida h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.bienvenida p {
+    color: #718078;
+}
+
+/* TARJETAS */
+
+.menu {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.tarjeta {
+    background-color: white;
+    padding: 35px 25px;
+    border-radius: 16px;
+    text-align: center;
+    text-decoration: none;
+    color: #203b32;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-6px);
+    background-color: #e4f0e9;
+}
+
+.tarjeta span {
+    font-size: 45px;
+}
+
+.tarjeta h3 {
+    margin: 18px 0 10px;
+    font-size: 22px;
+}
+
+.tarjeta p {
+    color: #718078;
+    font-size: 14px;
+}
+
+/* PIE DE PAGINA */
+
+footer {
+    margin-top: 50px;
+    padding: 25px;
+    text-align: center;
+    background-color: #153c32;
+    color: white;
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+    .menu {
+        grid-template-columns: 1fr;
+    }
+
+    .bienvenida h2 {
+        font-size: 24px;
+    }
+}
