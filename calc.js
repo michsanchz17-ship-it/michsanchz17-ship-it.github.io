@@ -10,7 +10,7 @@ function mostrarCalculadora(tipo) {
 
     if (tipo === "ph") {
 
-        titulo.textContent = "🧪 Calculadora de pH";
+        titulo.textContent = "Calculadora de pH";
 
         formulario.innerHTML = `
             <label>Concentración de H+ (mol/L):</label>
@@ -23,7 +23,7 @@ function mostrarCalculadora(tipo) {
 
     else if (tipo === "molaridad") {
 
-        titulo.textContent = "⚗️ Calculadora de Molaridad";
+        titulo.textContent = "Calculadora de Molaridad";
 
         formulario.innerHTML = `
             <label>Moles de soluto (mol):</label>
@@ -39,7 +39,7 @@ function mostrarCalculadora(tipo) {
 
     else if (tipo === "diluciones") {
 
-        titulo.textContent = "💧 Calculadora de Diluciones";
+        titulo.textContent = "Calculadora de Diluciones";
 
         formulario.innerHTML = `
             <label>Concentración inicial (C1):</label>
@@ -58,7 +58,7 @@ function mostrarCalculadora(tipo) {
 
     else if (tipo === "masa") {
 
-        titulo.textContent = "⚛️ Consulta de masa molar";
+        titulo.textContent = "Consulta de masa molar";
 
         formulario.innerHTML = `
             <label>Selecciona una sustancia:</label>
@@ -78,7 +78,7 @@ function mostrarCalculadora(tipo) {
 
     else if (tipo === "densidad") {
 
-        titulo.textContent = "🧫 Calculadora de Densidad";
+        titulo.textContent = "Calculadora de Densidad";
 
         formulario.innerHTML = `
             <label>Masa (g):</label>
@@ -94,7 +94,7 @@ function mostrarCalculadora(tipo) {
 
     else if (tipo === "temperatura") {
 
-        titulo.textContent = "🌡️ Conversor de Temperatura";
+        titulo.textContent = "Conversor de Temperatura";
 
         formulario.innerHTML = `
             <label>Temperatura:</label>

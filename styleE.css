@@ -11,17 +11,55 @@ body {
     color: #263b30;
 }
 
+/* ENCABEZADO ORIGINAL */
+
 header {
-    background-color: #54a8f7;
-    color: white;
+    background: linear-gradient(135deg, #2e7d32 0%, #1565c0 100%);
+    color: #fff;
+    padding: 2.5rem 1.5rem;
     text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     padding: 35px;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.4rem;
+}
+
+header p {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-bottom: 1rem;
+}
+
+header .volver {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    text-decoration: none;
+    padding: 0.55rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    transition: background 0.25s ease, transform 0.25s ease;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+header .volver:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: translateX(-4px);
+}
+
+.btn-volver:hover {
+    background: #397b59;
 }
 
 header h1 {
     font-size: 35px;
     margin-bottom: 10px;
 }
+
+/* CONTENIDO */
 
 main {
     width: 85%;
@@ -54,19 +92,24 @@ input {
     border-radius: 8px;
     font-size: 16px;
 }
-/* botones de buscar y ver informacion */
+
+/* BOTONES */
+
 button {
-    background-color: #98ebe9;
+    background-color: #303632;
     color: white;
     border: none;
     padding: 14px 22px;
     border-radius: 8px;
     cursor: pointer;
+    transition: background 0.2s ease;
 }
 
 button:hover {
-    background-color: #d1c9ff;
+    background-color: #505a53;
 }
+
+/* RESULTADOS */
 
 #resultado {
     background-color: white;
@@ -76,7 +119,7 @@ button:hover {
 }
 
 #resultado h2 {
-    color: #fcf659;
+    color: #303632;
     margin-bottom: 15px;
 }
 
@@ -90,11 +133,16 @@ button:hover {
     color: #718078;
 }
 
+/* PIE DE PÁGINA */
+
 footer {
     text-align: center;
     padding: 25px;
     color: #718078;
 }
+
+/* EXPLORAR */
+
 .explorar {
     text-align: center;
     margin-top: 20px;
@@ -102,7 +150,7 @@ footer {
 }
 
 .explorar a {
-    color: #fb0202;
+    color: #303632;
     font-weight: bold;
     text-decoration: none;
 }
@@ -111,26 +159,36 @@ footer {
     text-decoration: underline;
 }
 
+/* CATÁLOGO */
+
 #catalogo {
     margin-top: 25px;
 }
 
 .tarjeta {
     background-color: white;
-    padding: 18px;
-    margin-bottom: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
     border-radius: 10px;
-    border-left: 5px solid #fcf659;
+    border-left: 4px solid #303632;
 }
 
 .tarjeta h3 {
-    color: #6148f3;
+    color: #303632;
     margin-bottom: 8px;
 }
 
+/* BOTONES DE LAS TARJETAS */
+
 .tarjeta button {
-    margin-top: 10px;
+    margin-top: 7px;
+    padding: 7px 12px;
+    font-size: 12px;
+    border-radius: 6px;
 }
+
+/* IMÁGENES */
+
 .imagen-organismo {
     width: 300px;
     height: 220px;

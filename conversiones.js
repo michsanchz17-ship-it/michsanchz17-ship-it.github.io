@@ -2,7 +2,7 @@
 const unidades = {
 
     longitud: {
-        titulo: "📏 Conversión de Longitud",
+        titulo: "Conversión de Longitud",
         lista: {
             m: ["Metros", 1],
             km: ["Kilómetros", 1000],
@@ -15,7 +15,7 @@ const unidades = {
     },
 
     masa: {
-        titulo: "⚖️ Conversión de Masa",
+        titulo: "Conversión de Masa",
         lista: {
             g: ["Gramos", 1],
             kg: ["Kilogramos", 1000],
@@ -27,7 +27,7 @@ const unidades = {
     },
 
     volumen: {
-        titulo: "🧪 Conversión de Volumen",
+        titulo: "Conversión de Volumen",
         lista: {
             L: ["Litros", 1],
             mL: ["Mililitros", 0.001],
@@ -39,7 +39,7 @@ const unidades = {
     },
 
     tiempo: {
-        titulo: "⏱️ Conversión de Tiempo",
+        titulo: "Conversión de Tiempo",
         lista: {
             s: ["Segundos", 1],
             min: ["Minutos", 60],
@@ -50,14 +50,12 @@ const unidades = {
     },
 
     energia: {
-        titulo: "⚡ Conversión de Energía",
+        titulo: "Conversión de Energía",
         lista: {
             J: ["Joules", 1],
             kJ: ["Kilojulios", 1000],
             cal: ["Calorías", 4.184],
             kcal: ["Kilocalorías", 4184],
-            Wh: ["Vatios-hora", 3600],
-            kWh: ["Kilovatios-hora", 3600000]
         }
     }
 
