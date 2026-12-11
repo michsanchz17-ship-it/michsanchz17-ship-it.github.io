@@ -56,22 +56,6 @@ function mostrarCalculadora(tipo) {
 
     }
 
-    else if (tipo === "porcentaje") {
-
-        titulo.textContent = "📊 Porcentaje de concentración";
-
-        formulario.innerHTML = `
-            <label>Cantidad de soluto (g):</label>
-            <input type="number" id="soluto" step="any">
-
-            <label>Cantidad de solución (g):</label>
-            <input type="number" id="solucion" step="any">
-
-            <button onclick="calcularPorcentaje()">Calcular</button>
-        `;
-
-    }
-
     else if (tipo === "masa") {
 
         titulo.textContent = "⚛️ Consulta de masa molar";
@@ -114,13 +98,13 @@ function mostrarCalculadora(tipo) {
 
         formulario.innerHTML = `
             <label>Temperatura:</label>
-            <input type="number" id="temp" step="any">
+            <input type="number" id="temp" step="any" placeholder="Ej: 25">
 
             <label>Unidad de origen:</label>
             <select id="unidad">
-                <option value="C">Celsius</option>
-                <option value="F">Fahrenheit</option>
-                <option value="K">Kelvin</option>
+                <option value="C">Celsius (°C)</option>
+                <option value="F">Fahrenheit (°F)</option>
+                <option value="K">Kelvin (K)</option>
             </select>
 
             <button onclick="calcularTemperatura()">Convertir</button>
@@ -128,29 +112,10 @@ function mostrarCalculadora(tipo) {
 
     }
 
-    else if (tipo === "soluciones") {
-
-        titulo.textContent = "🔬 Preparación de soluciones";
-
-        formulario.innerHTML = `
-            <label>Concentración deseada (mol/L):</label>
-            <input type="number" id="concentracion" step="any">
-
-            <label>Volumen deseado (L):</label>
-            <input type="number" id="litros" step="any">
-
-            <label>Masa molar del soluto (g/mol):</label>
-            <input type="number" id="molar" step="any">
-
-            <button onclick="calcularSolucion()">Calcular</button>
-        `;
-
-    }
-
 }
 
 function obtenerNumero(id) {
-    return Number(document.getElementById(id).value);
+    return parseFloat(document.getElementById(id).value);
 }
 
 function mostrarResultado(mensaje) {
@@ -161,20 +126,39 @@ function validar(...valores) {
     return valores.every(v => Number.isFinite(v));
 }
 
-// pH
+
+// CALCULADORA DE pH
 
 function calcularPH() {
 
     const h = obtenerNumero("h");
 
     if (!validar(h) || h <= 0) {
-        return mostrarResultado("Ingresa una concentración válida mayor que cero.");
+        return mostrarResultado("Ingresa una concentración válida.");
     }
 
     const ph = -Math.log10(h);
 
-    mostrarResultado("El pH es: " + ph.toFixed(2));
+    let tipo;
+
+    if (ph < 7) {
+        tipo = "ÁCIDA";
+    }
+    else if (Math.abs(ph - 7) < 0.0000001) {
+        tipo = "NEUTRA";
+    }
+    else {
+        tipo = "ALCALINA";
+    }
+
+    mostrarResultado(`
+        <strong>Resultado:</strong><br>
+        pH: ${ph.toFixed(2)}<br>
+        La solución es: <strong>${tipo}</strong>
+    `);
+
 }
+
 
 // MOLARIDAD
 
@@ -189,8 +173,12 @@ function calcularMolaridad() {
 
     const M = moles / volumen;
 
-    mostrarResultado("La molaridad es: " + M.toFixed(4) + " mol/L");
+    mostrarResultado(`
+        La molaridad es: <strong>${M.toFixed(4)} mol/L</strong>
+    `);
+
 }
+
 
 // DILUCIONES
 
@@ -200,30 +188,19 @@ function calcularDilucion() {
     const v1 = obtenerNumero("v1");
     const c2 = obtenerNumero("c2");
 
-    if (!validar(c1, v1, c2) || c1 <= 0 || v1 < 0 || c2 <= 0 || c2 > c1) {
+    if (!validar(c1, v1, c2) || c1 <= 0 || v1 <= 0 || c2 <= 0 || c2 > c1) {
         return mostrarResultado("Verifica los datos de la dilución.");
     }
 
     const v2 = (c1 * v1) / c2;
 
-    mostrarResultado("El volumen final es: " + v2.toFixed(3));
+    mostrarResultado(`
+        El volumen final es: <strong>${v2.toFixed(3)}</strong><br>
+        Fórmula: C1 × V1 = C2 × V2
+    `);
+
 }
 
-// PORCENTAJE
-
-function calcularPorcentaje() {
-
-    const soluto = obtenerNumero("soluto");
-    const solucion = obtenerNumero("solucion");
-
-    if (!validar(soluto, solucion) || soluto < 0 || solucion <= 0 || soluto > solucion) {
-        return mostrarResultado("Verifica las cantidades ingresadas.");
-    }
-
-    const porcentaje = (soluto / solucion) * 100;
-
-    mostrarResultado("La concentración es: " + porcentaje.toFixed(2) + " % m/m");
-}
 
 // MASA MOLAR
 
@@ -231,8 +208,12 @@ function calcularMasa() {
 
     const masa = obtenerNumero("sustancia");
 
-    mostrarResultado("La masa molar es: " + masa + " g/mol");
+    mostrarResultado(`
+        La masa molar es: <strong>${masa} g/mol</strong>
+    `);
+
 }
+
 
 // DENSIDAD
 
@@ -247,8 +228,12 @@ function calcularDensidad() {
 
     const densidad = masa / volumen;
 
-    mostrarResultado("La densidad es: " + densidad.toFixed(3) + " g/mL");
+    mostrarResultado(`
+        La densidad es: <strong>${densidad.toFixed(3)} g/mL</strong>
+    `);
+
 }
+
 
 // TEMPERATURA
 
@@ -257,44 +242,34 @@ function calcularTemperatura() {
     const temp = obtenerNumero("temp");
     const unidad = document.getElementById("unidad").value;
 
-    if (!validar(temp) || (unidad === "K" && temp < 0)) {
+    if (!validar(temp) ||
+        (unidad === "K" && temp < 0) ||
+        (unidad === "C" && temp < -273.15) ||
+        (unidad === "F" && temp < -459.67)) {
+
         return mostrarResultado("Ingresa una temperatura válida.");
     }
 
-    let c, f, k;
+    let c;
 
     if (unidad === "C") {
         c = temp;
-    } else if (unidad === "F") {
+    }
+    else if (unidad === "F") {
         c = (temp - 32) * 5 / 9;
-    } else {
+    }
+    else {
         c = temp - 273.15;
     }
 
-    f = (c * 9 / 5) + 32;
-    k = c + 273.15;
+    const f = (c * 9 / 5) + 32;
+    const k = c + 273.15;
 
-    mostrarResultado(
-        "Celsius: " + c.toFixed(2) + " °C<br>" +
-        "Fahrenheit: " + f.toFixed(2) + " °F<br>" +
-        "Kelvin: " + k.toFixed(2) + " K"
-    );
-}
+    mostrarResultado(`
+        <strong>Resultado de conversión:</strong><br><br>
+        Celsius: ${c.toFixed(2)} °C<br>
+        Fahrenheit: ${f.toFixed(2)} °F<br>
+        Kelvin: ${k.toFixed(2)} K
+    `);
 
-// PREPARACIÓN DE SOLUCIONES
-
-function calcularSolucion() {
-
-    const concentracion = obtenerNumero("concentracion");
-    const litros = obtenerNumero("litros");
-    const molar = obtenerNumero("molar");
-
-    if (!validar(concentracion, litros, molar) ||
-        concentracion <= 0 || litros <= 0 || molar <= 0) {
-        return mostrarResultado("Verifica los datos ingresados.");
-    }
-
-    const masa = concentracion * litros * molar;
-
-    mostrarResultado("Necesitas " + masa.toFixed(3) + " gramos de soluto.");
 }

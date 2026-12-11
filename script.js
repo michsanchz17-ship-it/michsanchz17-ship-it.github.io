@@ -1,5 +1,5 @@
 
-// Base de datos inicial de microorganismos
+// Base de datos de microorganismos
 
 const microorganismos = [
 
@@ -227,90 +227,18 @@ const microorganismos = [
 ];
 
 
-// Función para buscar microorganismos
-
-function buscarMicroorganismo() {
-
-    let nombreBuscado = document
-        .getElementById("busqueda")
-        .value
-        .toLowerCase()
-        .trim();
-
-    let resultado = document.getElementById("resultado");
-
-    // Comprobar que el usuario escribió algo
-
-    if (nombreBuscado === "") {
-
-        resultado.innerHTML = "<p class='mensaje'>Escribe el nombre de un microorganismo.</p>";
-
-        return;
-    }
-
-    // Buscar en el arreglo
-
-    let encontrado = microorganismos.find(microorganismo =>
-        microorganismo.nombre.toLowerCase().includes(nombreBuscado)
-    );
-
-    // Mostrar información
-
-    if (encontrado) {
-
-      resultado.innerHTML = `
-    <h2>${encontrado.nombre}</h2>
-
-    <p><strong>Tipo:</strong> ${encontrado.tipo}</p>
-
-    <p><strong>Descripción:</strong> ${encontrado.descripcion}</p>
-
-    <p><strong>Características:</strong> ${encontrado.caracteristicas}</p>
-
-    <p><strong>Hábitat:</strong> ${encontrado.habitat}</p>
-
-    <p><strong>Importancia biotecnológica:</strong> ${encontrado.importancia}</p>
-
-    <img src="${encontrado.imagen}" 
-         alt="${encontrado.nombre}" 
-         class="imagen-organismo">
-`;
-
-    } else {
-
-        resultado.innerHTML = `
-            <p class="mensaje">
-                No encontramos ese microorganismo en nuestra enciclopedia.
-            </p>
-        `;
-
-    }
-
-}
-
-
-// Permitir buscar presionando Enter
-
-document.getElementById("busqueda").addEventListener("keydown", function(event) {
-
-    if (event.key === "Enter") {
-        buscarMicroorganismo();
-    }
-
-});
+// MOSTRAR CATÁLOGO DE MICROORGANISMOS
 
 function mostrarCatalogo() {
 
-    let catalogo = document.getElementById("catalogo");
-
-    // Crear el título del catálogo
+    const catalogo = document.getElementById("catalogo");
 
     let contenido = `
         <h2>Catálogo de microorganismos</h2>
-        <p>Estos son todos los microorganismos disponibles en MicroWiki.</p>
-    `;
+        <p>Tenemos ${microorganismos.length} microorganismos registrados.</p>
 
-    // Recorrer todos los microorganismos registrados
+        <div class="contenedor-organismos">
+    `;
 
     microorganismos.forEach(function(microorganismo, indice) {
 
@@ -330,23 +258,63 @@ function mostrarCatalogo() {
 
     });
 
+    contenido += `</div>`;
+
     catalogo.innerHTML = contenido;
 
 }
 
 
-// Mostrar información al seleccionar uno del catálogo
+// MOSTRAR INFORMACIÓN DEL MICROORGANISMO
 
 function consultarCatalogo(indice) {
 
-    let microorganismo = microorganismos[indice];
+    const microorganismo = microorganismos[indice];
 
-    document.getElementById("busqueda").value = microorganismo.nombre;
+    const resultado = document.getElementById("resultado");
 
-    buscarMicroorganismo();
+    resultado.innerHTML = `
 
-    document.getElementById("resultado").scrollIntoView({
+        <h2>${microorganismo.nombre}</h2>
+
+        <img src="${microorganismo.imagen}"
+             alt="${microorganismo.nombre}"
+             class="imagen-organismo">
+
+        <p>
+            <strong>Tipo:</strong>
+            ${microorganismo.tipo}
+        </p>
+
+        <p>
+            <strong>Descripción:</strong>
+            ${microorganismo.descripcion}
+        </p>
+
+        <p>
+            <strong>Características:</strong>
+            ${microorganismo.caracteristicas}
+        </p>
+
+        <p>
+            <strong>Hábitat:</strong>
+            ${microorganismo.habitat}
+        </p>
+
+        <p>
+            <strong>Importancia biotecnológica:</strong>
+            ${microorganismo.importancia}
+        </p>
+
+    `;
+
+    resultado.scrollIntoView({
         behavior: "smooth"
     });
 
 }
+
+
+// CARGAR CATÁLOGO AL ABRIR LA PÁGINA
+
+mostrarCatalogo();

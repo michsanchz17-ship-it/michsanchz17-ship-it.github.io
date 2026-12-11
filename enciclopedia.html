@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MicroWiki | Enciclopedia</title>
+    <title>Enciclopedia</title>
     <link rel="stylesheet" href="styleE.css">
 </head>
 
@@ -17,42 +17,29 @@
 
     <main>
 
-        <section class="buscador">
-            <h2>Explora el mundo microscópico</h2>
-            <p>Escribe el nombre del mricroorganismo de tu inteeres. :)</p>
-
-            <div class="barra-busqueda">
-                <input
-                    type="text"
-                    id="busqueda"
-                    placeholder="Ej. Escherichia coli..."
-                >
-
-                <button onclick="buscarMicroorganismo()">
-                    Buscar
-                </button>
-            </div>
-            <p class="explorar">
-    ¿No conoces ningún microorganismo?
-    <a href="#" onclick="mostrarCatalogo(); return false;">
-        Da clic aquí
-    </a>
-</p>
-        </section>
-<section id="catalogo"></section>
-        <section id="resultado">
-            <p class="mensaje">
-                Aquí aparecerá la información del microorganismo.
+        <section class="introduccion">
+            <h2>Explora el mundo de los hongos y bacterias</h2>
+            <p>
+                Conoce los microorganismos registrados en nuestra
+                enciclopedia y descubre sus características e importancia.
             </p>
         </section>
+
+        <section id="catalogo">
+            
+        </section>
+
+        <section id="resultado"></section>
+       
 
     </main>
 
     <footer>
         <p>Microorganismos © 2026 | Proyecto de Biotecnología</p>
-        <p>Angie Michelle Hernandez torres</p>
+        <p>Angie Michelle Hernandez Torres</p>
     </footer>
 
     <script src="script.js"></script>
+
 </body>
 </html>
