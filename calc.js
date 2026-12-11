@@ -1,174 +1,300 @@
-const unidades = {
-    longitud: {
-        titulo: '📏 Conversión de Longitud',
-        lista: {
-            m:  { nombre: 'Metros (m)', factor: 1 },
-            km: { nombre: 'Kilómetros (km)', factor: 1000 },
-            cm: { nombre: 'Centímetros (cm)', factor: 0.01 },
-            mm: { nombre: 'Milímetros (mm)', factor: 0.001 },
-            in: { nombre: 'Pulgadas (in)', factor: 0.0254 },
-            ft: { nombre: 'Pies (ft)', factor: 0.3048 },
-            mi: { nombre: 'Millas (mi)', factor: 1609.344 }
-        }
-    },
-    masa: {
-        titulo: '⚖️ Conversión de Masa',
-        lista: {
-            g:  { nombre: 'Gramos (g)', factor: 1 },
-            kg: { nombre: 'Kilogramos (kg)', factor: 1000 },
-            mg: { nombre: 'Miligramos (mg)', factor: 0.001 },
-            lb: { nombre: 'Libras (lb)', factor: 453.592 },
-            oz: { nombre: 'Onzas (oz)', factor: 28.3495 },
-            t:  { nombre: 'Toneladas (t)', factor: 1000000 }
-        }
-    },
-    volumen: {
-        titulo: '🧪 Conversión de Volumen',
-        lista: {
-            L:    { nombre: 'Litros (L)', factor: 1 },
-            mL:   { nombre: 'Mililitros (mL)', factor: 0.001 },
-            gal:  { nombre: 'Galones (gal)', factor: 3.78541 }
-        }
-    },
-    tiempo: {
-        titulo: '⏱️ Conversión de Tiempo',
-        lista: {
-            s:   { nombre: 'Segundos (s)', factor: 1 },
-            min: { nombre: 'Minutos (min)', factor: 60 },
-            h:   { nombre: 'Horas (h)', factor: 3600 },
-            d:   { nombre: 'Días (d)', factor: 86400 }
-        }
-    },
-    presion: {
-        titulo: '💨 Conversión de Presión',
-        lista: {
-            Pa:   { nombre: 'Pascales (Pa)', factor: 1 },
-            kPa:  { nombre: 'Kilopascales (kPa)', factor: 1000 },
-            atm:  { nombre: 'Atmósferas (atm)', factor: 101325 },
-            mmHg: { nombre: 'Milímetros de mercurio (mmHg)', factor: 133.322 }
-        }
-    },
-    energia: {
-        titulo: '⚡ Conversión de Energía',
-        lista: {
-            J:    { nombre: 'Julios (J)', factor: 1 },
-            kJ:   { nombre: 'Kilojulios (kJ)', factor: 1000 },
-            cal:  { nombre: 'Calorías (cal)', factor: 4.184 },
-            kcal: { nombre: 'Kilocalorías (kcal)', factor: 4184 }
-        }
-    },
-    datos: {
-        titulo: '💾 Conversión de Datos',
-        lista: {
-            B:  { nombre: 'Bytes (B)', factor: 1 },
-            KB: { nombre: 'Kilobytes (KB)', factor: 1024 },
-            MB: { nombre: 'Megabytes (MB)', factor: 1048576 },
-            GB: { nombre: 'Gigabytes (GB)', factor: 1073741824 }
-        }
-    }
-};
 
-function mostrarConversion(tipo) {
-    const titulo = document.getElementById('titulo-calculadora');
-    const formulario = document.getElementById('formulario-calculadora');
-    const resultado = document.getElementById('resultado');
+function mostrarCalculadora(tipo) {
 
-    resultado.innerHTML = '';
-    resultado.className = '';
-    formulario.innerHTML = '';
+    const titulo = document.getElementById("titulo-calculadora");
+    const formulario = document.getElementById("formulario-calculadora");
+    const resultado = document.getElementById("resultado");
 
-    if (tipo === 'temperatura') {
-        titulo.textContent = '🌡️ Conversión de Temperatura';
-        formulario.innerHTML =
-            '<label>Valor de temperatura:' +
-            '<input type="number" id="tempValor" step="any" placeholder="Ej: 25"></label>' +
-            '<label>Unidad de origen:' +
-            '<select id="tempUnidad">' +
-            '<option value="C">Celsius (°C)</option>' +
-            '<option value="F">Fahrenheit (°F)</option>' +
-            '<option value="K">Kelvin (K)</option>' +
-            '</select></label>' +
-            '<button onclick="convertirTemperatura()">Convertir</button>';
-        return;
+    formulario.innerHTML = "";
+    resultado.innerHTML = "";
+
+    if (tipo === "ph") {
+
+        titulo.textContent = "🧪 Calculadora de pH";
+
+        formulario.innerHTML = `
+            <label>Concentración de H+ (mol/L):</label>
+            <input type="number" id="h" step="any" placeholder="Ej: 0.001">
+
+            <button onclick="calcularPH()">Calcular pH</button>
+        `;
+
     }
 
-    const data = unidades[tipo];
-    if (!data) {
-        titulo.textContent = 'Tu conversión aparecerá aquí';
-        return;
+    else if (tipo === "molaridad") {
+
+        titulo.textContent = "⚗️ Calculadora de Molaridad";
+
+        formulario.innerHTML = `
+            <label>Moles de soluto (mol):</label>
+            <input type="number" id="moles" step="any">
+
+            <label>Volumen de solución (L):</label>
+            <input type="number" id="volumen" step="any">
+
+            <button onclick="calcularMolaridad()">Calcular</button>
+        `;
+
     }
 
-    titulo.textContent = data.titulo;
+    else if (tipo === "diluciones") {
 
-    let opciones = '';
-    for (const clave in data.lista) {
-        opciones += '<option value="' + clave + '">' + data.lista[clave].nombre + '</option>';
+        titulo.textContent = "💧 Calculadora de Diluciones";
+
+        formulario.innerHTML = `
+            <label>Concentración inicial (C1):</label>
+            <input type="number" id="c1" step="any">
+
+            <label>Volumen inicial (V1):</label>
+            <input type="number" id="v1" step="any">
+
+            <label>Concentración final (C2):</label>
+            <input type="number" id="c2" step="any">
+
+            <button onclick="calcularDilucion()">Calcular volumen final</button>
+        `;
+
     }
 
-    formulario.innerHTML =
-        '<label>Valor a convertir:' +
-        '<input type="number" id="convValor" step="any" placeholder="Ej: 100"></label>' +
-        '<label>Unidad de origen:' +
-        '<select id="convOrigen">' + opciones + '</select></label>' +
-        '<label>Unidad de destino:' +
-        '<select id="convDestino">' + opciones + '</select></label>' +
-        '<button onclick="convertirUnidad(\'' + tipo + '\')">Convertir</button>';
+    else if (tipo === "porcentaje") {
+
+        titulo.textContent = "📊 Porcentaje de concentración";
+
+        formulario.innerHTML = `
+            <label>Cantidad de soluto (g):</label>
+            <input type="number" id="soluto" step="any">
+
+            <label>Cantidad de solución (g):</label>
+            <input type="number" id="solucion" step="any">
+
+            <button onclick="calcularPorcentaje()">Calcular</button>
+        `;
+
+    }
+
+    else if (tipo === "masa") {
+
+        titulo.textContent = "⚛️ Consulta de masa molar";
+
+        formulario.innerHTML = `
+            <label>Selecciona una sustancia:</label>
+
+            <select id="sustancia">
+                <option value="18.015">Agua (H₂O)</option>
+                <option value="58.44">Cloruro de sodio (NaCl)</option>
+                <option value="44.01">Dióxido de carbono (CO₂)</option>
+                <option value="180.16">Glucosa (C₆H₁₂O₆)</option>
+                <option value="98.08">Ácido sulfúrico (H₂SO₄)</option>
+            </select>
+
+            <button onclick="calcularMasa()">Consultar</button>
+        `;
+
+    }
+
+    else if (tipo === "densidad") {
+
+        titulo.textContent = "🧫 Calculadora de Densidad";
+
+        formulario.innerHTML = `
+            <label>Masa (g):</label>
+            <input type="number" id="masa" step="any">
+
+            <label>Volumen (mL):</label>
+            <input type="number" id="vol" step="any">
+
+            <button onclick="calcularDensidad()">Calcular</button>
+        `;
+
+    }
+
+    else if (tipo === "temperatura") {
+
+        titulo.textContent = "🌡️ Conversor de Temperatura";
+
+        formulario.innerHTML = `
+            <label>Temperatura:</label>
+            <input type="number" id="temp" step="any">
+
+            <label>Unidad de origen:</label>
+            <select id="unidad">
+                <option value="C">Celsius</option>
+                <option value="F">Fahrenheit</option>
+                <option value="K">Kelvin</option>
+            </select>
+
+            <button onclick="calcularTemperatura()">Convertir</button>
+        `;
+
+    }
+
+    else if (tipo === "soluciones") {
+
+        titulo.textContent = "🔬 Preparación de soluciones";
+
+        formulario.innerHTML = `
+            <label>Concentración deseada (mol/L):</label>
+            <input type="number" id="concentracion" step="any">
+
+            <label>Volumen deseado (L):</label>
+            <input type="number" id="litros" step="any">
+
+            <label>Masa molar del soluto (g/mol):</label>
+            <input type="number" id="molar" step="any">
+
+            <button onclick="calcularSolucion()">Calcular</button>
+        `;
+
+    }
+
 }
 
-function convertirUnidad(tipo) {
-    const data = unidades[tipo];
-    const valor = parseFloat(document.getElementById('convValor').value);
-    const origen = document.getElementById('convOrigen').value;
-    const destino = document.getElementById('convDestino').value;
-    const resultado = document.getElementById('resultado');
-
-    if (isNaN(valor)) {
-        resultado.innerHTML = '⚠️ Ingresa un valor numérico válido.';
-        resultado.className = 'error';
-        return;
-    }
-
-    const factorOrigen = data.lista[origen].factor;
-    const factorDestino = data.lista[destino].factor;
-    const convertido = (valor * factorOrigen) / factorDestino;
-
-    resultado.className = 'exito';
-    resultado.innerHTML =
-        '<strong>' + valor + ' ' + origen + ' = ' + convertido.toFixed(6) + ' ' + destino + '</strong><br>' +
-        '<small>' + data.lista[origen].nombre + ' → ' + data.lista[destino].nombre + '</small>';
+function obtenerNumero(id) {
+    return Number(document.getElementById(id).value);
 }
 
-function convertirTemperatura() {
-    const valor = parseFloat(document.getElementById('tempValor').value);
-    const unidad = document.getElementById('tempUnidad').value;
-    const resultado = document.getElementById('resultado');
+function mostrarResultado(mensaje) {
+    document.getElementById("resultado").innerHTML = mensaje;
+}
 
-    if (isNaN(valor)) {
-        resultado.innerHTML = '⚠️ Ingresa un valor numérico.';
-        resultado.className = 'error';
-        return;
+function validar(...valores) {
+    return valores.every(v => Number.isFinite(v));
+}
+
+// pH
+
+function calcularPH() {
+
+    const h = obtenerNumero("h");
+
+    if (!validar(h) || h <= 0) {
+        return mostrarResultado("Ingresa una concentración válida mayor que cero.");
+    }
+
+    const ph = -Math.log10(h);
+
+    mostrarResultado("El pH es: " + ph.toFixed(2));
+}
+
+// MOLARIDAD
+
+function calcularMolaridad() {
+
+    const moles = obtenerNumero("moles");
+    const volumen = obtenerNumero("volumen");
+
+    if (!validar(moles, volumen) || moles < 0 || volumen <= 0) {
+        return mostrarResultado("Verifica los datos ingresados.");
+    }
+
+    const M = moles / volumen;
+
+    mostrarResultado("La molaridad es: " + M.toFixed(4) + " mol/L");
+}
+
+// DILUCIONES
+
+function calcularDilucion() {
+
+    const c1 = obtenerNumero("c1");
+    const v1 = obtenerNumero("v1");
+    const c2 = obtenerNumero("c2");
+
+    if (!validar(c1, v1, c2) || c1 <= 0 || v1 < 0 || c2 <= 0 || c2 > c1) {
+        return mostrarResultado("Verifica los datos de la dilución.");
+    }
+
+    const v2 = (c1 * v1) / c2;
+
+    mostrarResultado("El volumen final es: " + v2.toFixed(3));
+}
+
+// PORCENTAJE
+
+function calcularPorcentaje() {
+
+    const soluto = obtenerNumero("soluto");
+    const solucion = obtenerNumero("solucion");
+
+    if (!validar(soluto, solucion) || soluto < 0 || solucion <= 0 || soluto > solucion) {
+        return mostrarResultado("Verifica las cantidades ingresadas.");
+    }
+
+    const porcentaje = (soluto / solucion) * 100;
+
+    mostrarResultado("La concentración es: " + porcentaje.toFixed(2) + " % m/m");
+}
+
+// MASA MOLAR
+
+function calcularMasa() {
+
+    const masa = obtenerNumero("sustancia");
+
+    mostrarResultado("La masa molar es: " + masa + " g/mol");
+}
+
+// DENSIDAD
+
+function calcularDensidad() {
+
+    const masa = obtenerNumero("masa");
+    const volumen = obtenerNumero("vol");
+
+    if (!validar(masa, volumen) || masa < 0 || volumen <= 0) {
+        return mostrarResultado("Verifica los datos ingresados.");
+    }
+
+    const densidad = masa / volumen;
+
+    mostrarResultado("La densidad es: " + densidad.toFixed(3) + " g/mL");
+}
+
+// TEMPERATURA
+
+function calcularTemperatura() {
+
+    const temp = obtenerNumero("temp");
+    const unidad = document.getElementById("unidad").value;
+
+    if (!validar(temp) || (unidad === "K" && temp < 0)) {
+        return mostrarResultado("Ingresa una temperatura válida.");
     }
 
     let c, f, k;
 
-    if (unidad === 'C') {
-        c = valor;
-        f = (c * 9 / 5) + 32;
-        k = c + 273.15;
-    } else if (unidad === 'F') {
-        f = valor;
-        c = (f - 32) * 5 / 9;
-        k = c + 273.15;
+    if (unidad === "C") {
+        c = temp;
+    } else if (unidad === "F") {
+        c = (temp - 32) * 5 / 9;
     } else {
-        k = valor;
-        c = k - 273.15;
-        f = (c * 9 / 5) + 32;
+        c = temp - 273.15;
     }
 
-    resultado.className = 'exito';
-    resultado.innerHTML =
-        '<strong>🌡️ Conversión:</strong><br>' +
-        'Celsius: ' + c.toFixed(2) + ' °C<br>' +
-        'Fahrenheit: ' + f.toFixed(2) + ' °F<br>' +
-        'Kelvin: ' + k.toFixed(2) + ' K';
+    f = (c * 9 / 5) + 32;
+    k = c + 273.15;
+
+    mostrarResultado(
+        "Celsius: " + c.toFixed(2) + " °C<br>" +
+        "Fahrenheit: " + f.toFixed(2) + " °F<br>" +
+        "Kelvin: " + k.toFixed(2) + " K"
+    );
+}
+
+// PREPARACIÓN DE SOLUCIONES
+
+function calcularSolucion() {
+
+    const concentracion = obtenerNumero("concentracion");
+    const litros = obtenerNumero("litros");
+    const molar = obtenerNumero("molar");
+
+    if (!validar(concentracion, litros, molar) ||
+        concentracion <= 0 || litros <= 0 || molar <= 0) {
+        return mostrarResultado("Verifica los datos ingresados.");
+    }
+
+    const masa = concentracion * litros * molar;
+
+    mostrarResultado("Necesitas " + masa.toFixed(3) + " gramos de soluto.");
 }
