@@ -222,7 +222,168 @@ const microorganismos = [
         importancia: "Es productora industrial de beta-caroteno y modelo en estudios de estrés osmótico.",
         imagen: "img/Dunaliellasalina.jpg"
     
+    },
+
+    {
+        nombre: "Listeria monocytogenes",
+        tipo: "Bacteria",
+        descripcion: "Bacteria que puede contaminar alimentos y causar listeriosis.",
+        caracteristicas: "Bacilo Gram positivo, anaerobio facultativo y móvil.",
+        habitat: "Suelo, agua y alimentos.",
+        importancia: "Es importante en microbiología de alimentos y salud pública.",
+        imagen: "img/Listeriamonocytogenes.jpg"
+    },
+
+    {
+        nombre: "Klebsiella pneumoniae",
+        tipo: "Bacteria",
+        descripcion: "Bacteria que puede causar infecciones respiratorias y urinarias.",
+        caracteristicas: "Bacilo Gram negativo, encapsulado y anaerobio facultativo.",
+        habitat: "Intestino humano, suelo y ambientes hospitalarios.",
+        importancia: "Se estudia por su importancia clínica y resistencia a antibióticos.",
+        imagen: "img/Klebsiellapneumoniae.jpg"
+    },
+
+    {
+        nombre: "Neisseria meningitidis",
+        tipo: "Bacteria",
+        descripcion: "Bacteria responsable de algunos casos de meningitis bacteriana.",
+        caracteristicas: "Diplococo Gram negativo y aerobio.",
+        habitat: "Nasofaringe humana.",
+        importancia: "Es importante en medicina y estudios de enfermedades infecciosas.",
+        imagen: "img/Neisseriameningitidis.jpg"
+    },
+
+    {
+        nombre: "Campylobacter jejuni",
+        tipo: "Bacteria",
+        descripcion: "Bacteria relacionada con infecciones gastrointestinales.",
+        caracteristicas: "Bacilo curvado Gram negativo y microaerófilo.",
+        habitat: "Intestino de aves y otros animales.",
+        importancia: "Es una causa importante de enfermedades transmitidas por alimentos.",
+        imagen: "img/Campylobacterjejuni.jpg"
+    },
+
+    {
+        nombre: "Enterococcus faecalis",
+        tipo: "Bacteria",
+        descripcion: "Bacteria que forma parte de la microbiota intestinal y puede causar infecciones oportunistas.",
+        caracteristicas: "Coco Gram positivo y anaerobio facultativo.",
+        habitat: "Intestino humano y animal.",
+        importancia: "Se estudia en microbiología clínica y resistencia antimicrobiana.",
+        imagen: "img/Enterococcusfaecalis.jpg"
+    },
+
+    {
+        nombre: "Bifidobacterium longum",
+        tipo: "Bacteria",
+        descripcion: "Bacteria beneficiosa que forma parte de la microbiota intestinal.",
+        caracteristicas: "Bacilo Gram positivo, anaerobio y de forma ramificada.",
+        habitat: "Intestino humano.",
+        importancia: "Se utiliza en investigaciones sobre probióticos y salud intestinal.",
+        imagen: "img/Bifidobacteriumlongum.jpg"
+    },
+
+    {
+        nombre: "Deinococcus radiodurans",
+        tipo: "Bacteria",
+        descripcion: "Bacteria conocida por su extraordinaria capacidad de tolerar radiación.",
+        caracteristicas: "Coco Gram positivo, resistente a condiciones ambientales extremas.",
+        habitat: "Suelo, polvo y ambientes expuestos a radiación.",
+        importancia: "Se estudia para comprender la reparación del ADN y la resistencia celular.",
+        imagen: "img/Deinococcusradiodurans.jpg"
+    },
+
+    {
+        nombre: "Neurospora crassa",
+        tipo: "Hongo",
+        descripcion: "Hongo filamentoso utilizado ampliamente en investigaciones genéticas.",
+        caracteristicas: "Eucariota, filamentoso y productor de esporas.",
+        habitat: "Materia vegetal y restos orgánicos.",
+        importancia: "Es un organismo modelo en genética y biología molecular.",
+        imagen: "img/Neurosporacrassa.jpg"
+    },
+
+    {
+        nombre: "Fusarium oxysporum",
+        tipo: "Hongo",
+        descripcion: "Hongo del suelo conocido por causar enfermedades en diferentes plantas.",
+        caracteristicas: "Hongo filamentoso que produce diferentes tipos de esporas.",
+        habitat: "Suelo y raíces de plantas.",
+        importancia: "Es importante en fitopatología y agricultura.",
+        imagen: "img/Fusariumoxysporum.jpg"
+    },
+
+    {
+        nombre: "Trichoderma reesei",
+        tipo: "Hongo",
+        descripcion: "Hongo utilizado industrialmente para producir enzimas que degradan celulosa.",
+        caracteristicas: "Hongo filamentoso de crecimiento rápido.",
+        habitat: "Suelo y materia vegetal en descomposición.",
+        importancia: "Se utiliza en biotecnología industrial y producción de enzimas.",
+        imagen: "img/Trichodermareesei.jpg"
+    },
+
+    {
+        nombre: "Aspergillus fumigatus",
+        tipo: "Hongo",
+        descripcion: "Hongo ambiental que puede causar infecciones oportunistas.",
+        caracteristicas: "Hongo filamentoso que produce conidias.",
+        habitat: "Suelo, compost y materia orgánica.",
+        importancia: "Es importante en microbiología médica e inmunología.",
+        imagen: "img/Aspergillusfumigatus.jpg"
+    },
+
+    {
+        nombre: "Leishmania donovani",
+        tipo: "Protozoo",
+        descripcion: "Parásito causante de la leishmaniasis visceral.",
+        caracteristicas: "Protozoo unicelular con flagelo en determinadas etapas de su ciclo de vida.",
+        habitat: "Células del sistema inmunitario de mamíferos y flebótomos.",
+        importancia: "Es relevante en medicina tropical y parasitología.",
+        imagen: "img/Leishmaniadonovani.jpg"
+    },
+
+    {
+        nombre: "Acanthamoeba castellanii",
+        tipo: "Protozoo",
+        descripcion: "Ameba de vida libre que se encuentra en diferentes ambientes.",
+        caracteristicas: "Organismo unicelular que presenta formas de trofozoíto y quiste.",
+        habitat: "Agua, suelo y polvo.",
+        importancia: "Se utiliza en estudios de microbiología ambiental y parasitología.",
+        imagen: "img/Acanthamoebacastellanii.jpg"
+    },
+
+    {
+        nombre: "Trypanosoma brucei",
+        tipo: "Protozoo",
+        descripcion: "Parásito relacionado con la enfermedad del sueño africana.",
+        caracteristicas: "Protozoo unicelular alargado y flagelado.",
+        habitat: "Sangre y tejidos de mamíferos, además de la mosca tse-tsé.",
+        importancia: "Es importante en investigaciones sobre parasitología y enfermedades tropicales.",
+        imagen: "img/Trypanosomabrucei.jpg"
+    },
+
+    {
+        nombre: "Volvox carteri",
+        tipo: "Microalga",
+        descripcion: "Microalga verde colonial formada por numerosas células organizadas en esferas.",
+        caracteristicas: "Eucariota fotosintética y colonial, con células flageladas.",
+        habitat: "Aguas dulces y estanques.",
+        importancia: "Es un organismo modelo para estudiar la evolución de la multicelularidad.",
+        imagen: "img/Volvoxcarteri.jpg"
+    },
+
+    {
+        nombre: "Nannochloropsis oceanica",
+        tipo: "Microalga",
+        descripcion: "Microalga marina conocida por su capacidad de acumular lípidos.",
+        caracteristicas: "Eucariota, unicelular y fotosintética.",
+        habitat: "Ambientes marinos y aguas salobres.",
+        importancia: "Se investiga para producir biocombustibles y compuestos de interés industrial.",
+        imagen: "img/Nannochloropsisoceanica.jpg"
     }
+
 
 ];
 
